@@ -1,0 +1,9 @@
+.vs/
+bin/
+obj/
+*.user
+~$*.docx
+Windows-x64/
+progress.json
+*.suo
+*.pubxml.user

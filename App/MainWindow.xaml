@@ -1,0 +1,50 @@
+<Window x:Class="WordTrainer.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Тренажёр слов" Width="980" Height="720" MinWidth="780" MinHeight="620" WindowStartupLocation="CenterScreen">
+  <DockPanel x:Name="Page" Background="#F3F6F2">
+    <Border DockPanel.Dock="Top" Background="#19483E" Padding="26,16">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="DictionaryButton" Content="Словарь" Click="OpenDictionary" Margin="4"/>
+          <Button Content="История" Click="OpenHistory" Margin="4"/>
+          <Button x:Name="AddButton" Content="＋ Добавить слово" Click="AddWord" Margin="4"/>
+        </StackPanel>
+        <StackPanel><TextBlock Foreground="#CDE3C9" Text="АНГЛИЙСКИЙ ЯЗЫК" FontSize="13"/>
+          <TextBlock Foreground="White" Text="Тренажёр слов" FontSize="28" FontWeight="SemiBold"/></StackPanel>
+      </DockPanel>
+    </Border>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="26,20">
+        <UniformGrid x:Name="Selectors" Columns="3">
+          <StackPanel Margin="0,0,10,0"><TextBlock Text="Категория"/><ComboBox x:Name="Categories" SelectionChanged="CategoryChanged"/></StackPanel>
+          <StackPanel Margin="0,0,10,0"><TextBlock Text="Направление"/><ComboBox x:Name="Directions" SelectionChanged="DirectionChanged"/></StackPanel>
+          <StackPanel><TextBlock Text="Слово"/><ComboBox x:Name="Words" SelectionChanged="WordChanged"/></StackPanel>
+        </UniformGrid>
+        <CheckBox x:Name="Review" Content="Повторять только ошибки в категории" Margin="0,14" Checked="ModeChanged" Unchecked="ModeChanged"/>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="218"/></Grid.ColumnDefinitions>
+          <Border CornerRadius="12" Background="White" Padding="22" Margin="0,0,14,0">
+            <StackPanel>
+              <TextBlock x:Name="Instruction" Text="Выберите перевод" Foreground="#496A60"/>
+              <TextBlock x:Name="Prompt" FontSize="38" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,0,16"/>
+              <UniformGrid x:Name="Answers" Columns="2"/>
+              <TextBlock x:Name="Feedback" MinHeight="30" TextWrapping="Wrap" FontWeight="SemiBold" Margin="3,12,0,6"/>
+              <Button x:Name="Next" HorizontalAlignment="Left" Content="Следующее слово →" Click="NextWord"/>
+              <Button x:Name="Retry" Visibility="Collapsed" Content="Попробовать ещё раз" HorizontalAlignment="Left" Click="Restart"/>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" CornerRadius="12" Background="#DFEDE3" Padding="16">
+            <StackPanel><TextBlock Text="Испытание" FontWeight="SemiBold"/>
+              <TextBlock x:Name="GoalText" FontSize="24" Margin="0,6"/>
+              <ProgressBar x:Name="GoalBar" Height="8" Maximum="10" Foreground="#287354"/>
+              <TextBlock x:Name="DailyText" Margin="0,10,0,0"/>
+              <TextBlock x:Name="StreakText" Margin="0,14,0,6"/>
+              <Separator Margin="0,8"/>
+              <TextBlock Text="Общий результат" FontWeight="SemiBold"/>
+              <TextBlock x:Name="Statistics" Margin="0,6" TextWrapping="Wrap"/>
+              <TextBlock x:Name="MistakeCount" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</Window>

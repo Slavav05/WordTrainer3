@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup Condition="'$(LOCALAPPDATA)' != ''">
+    <!-- У каждой распакованной копии проекта свой каталог сборки вне OneDrive. -->
+    <TrainerBuildRoot>$(LOCALAPPDATA)/WordTrainerCourse/Build/$([MSBuild]::StableStringHash('$(MSBuildProjectDirectory)'))/</TrainerBuildRoot>
+    <BaseIntermediateOutputPath>$(TrainerBuildRoot)obj/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(TrainerBuildRoot)bin/</BaseOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>
